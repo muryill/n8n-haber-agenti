@@ -2,6 +2,10 @@
 
 TRT Haber RSS beslemesini çeken, yapay zeka ile özetleyen ve her sabah mail olarak gönderen otomatik haber bülteni sistemi.
 
+## 📸 Workflow
+
+![Workflow](workflow-screenshot.png)
+
 ## 🎯 Ne Yapar?
 
 - Her sabah saat 08:00'de otomatik olarak çalışır
@@ -38,7 +42,7 @@ Schedule Trigger → HTTP Request → AI Agent → Gmail
 
 Her haber için HTML formatında şık bir bülten oluşturulur.
 
-## �� Kullanılan Teknolojiler
+## 🧠 Kullanılan Teknolojiler
 
 - n8n (workflow otomasyon)
 - Google Gemini 2.5 Flash
