@@ -1,0 +1,155 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "38d57f64-a2a7-49cf-8478-a6900f941644",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://www.trthaber.com/sondakika.rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8821bb82-9ee8-4af0-9ee9-426e56492077",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Sen profesyonel bir haber editörüsün. Gelen ham haber verilerini okunması çok kolay, şık bir günlük bülten formatında özetlemelisin.\nÇıktıyı kesinlikle HTML formatında ver.\nŞu kurallara uy:\n\nHer haber için <h3> etiketiyle kalın bir başlık oluştur.\n\nBaşlığın altına haberi 2-3 cümleyle özetle.\n\nHer haberin arasına <br><br> ekleyerek boşluk bırak\n{{ $json.data }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "858d28be-ba8e-495a-927f-f338c3bb5f2a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        208
+      ],
+      "id": "8404e3ff-c480-475f-b9fa-b87304e42e47",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "LYAU3pAVXOKbubcD",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_EMAIL@gmail.com",
+        "subject": "TRT Haber - Günlük AI Özeti",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        768,
+        0
+      ],
+      "id": "1f9ffa14-d22f-462a-85de-44fac0c0b27b",
+      "name": "Send a message",
+      "webhookId": "c0c0eb94-32b8-4a4c-a343-cede3517f5cf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WSHGTRoEfn9AD05u",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e4cd928a-8676-4366-9615-56be07582111",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1db551a8bf5da5966a780222467b8da5e3abc55ca2c1f702ae63bc5223c3cfb8"
+  },
+  "id": "zu1jKHDQapXF5CAh",
+  "tags": []
+}
